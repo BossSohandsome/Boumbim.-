@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(#0c2744,#1a3b5d);
+    font-family:'Segoe UI',sans-serif;
+    color:#fff7d6;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* CARD */
+.card{
+    max-width:420px;
+    margin:30px auto;
+    background:rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:20px;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+}
+
+/* TEXT */
+.name{
+    font-size:3rem;
+    font-weight:bold;
+    text-shadow:0 0 12px #ffe9a6;
+}
+.subtitle{
+    font-size:2.2rem;
+    letter-spacing:3px;
+    color:#ffd56b;
+}
+
+/* CHARACTERS */
+.characters{
+    font-size:3.5rem;
+    margin-top:20px;
+}
+.characters span{
+    margin:0 8px;
+}
+
+/* EFFECTS */
+.snow,.spark{
+    position:fixed;
+    top:-20px;
+    pointer-events:none;
+}
+@keyframes fall{
+    to{transform:translateY(110vh)}
+}
+.star{
+    position:fixed;
+    width:3px;height:90px;
+    background:linear-gradient(white,transparent);
+    animation:shoot 1s linear forwards;
+}
+@keyframes shoot{
+    to{transform:translate(700px,700px);opacity:0}
+}
+.firework{
+    position:fixed;
+    width:6px;height:6px;
+    border-radius:50%;
+    animation:boom 1.2s ease-out forwards;
+}
+@keyframes boom{
+    to{transform:scale(22);opacity:0}
+}
+.animal{
+    position:fixed;
+    bottom:40px;
+    font-size:42px;
+    animation:run 6s linear forwards;
+}
+@keyframes run{
+    from{left:-50px}
+    to{left:110vw}
+}
+
+/* CONTROLS */
+.controls{
+    position:fixed;
+    bottom:10px;
+    width:100%;
+}
+.controls button{
+    margin:4px;
+    padding:10px 14px;
+    border-radius:12px;
+    border:none;
+    font-size:15px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="name">Stephanie</div>
+    <div class="subtitle">MERRY CHRISTMAS</div>
+
+    <div class="characters">
+        🎅 🦌🦌
+        <br>
+        🐱 🐧 🐑 🐻
+    </div>
+</div>
+
+<!-- เพลง -->
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/aAkMkVFwAoo?enablejsapi=1"
+allow="autoplay"></iframe>
+
+<div class="controls">
+    <button onclick="toggle('snow')">❄️ หิมะ</button>
+    <button onclick="toggle('spark')">⭐ ระยิบ</button>
+    <button onclick="toggle('star')">🌠 ดาวตก</button>
+    <button onclick="toggle('firework')">🎆 พลุ</button>
+    <button onclick="toggle('animal')">🐱🐑 สัตว์</button>
+    <button onclick="playMusic()">🎶 เพลง</button>
+</div>
+
+<script>
+const active={};
+
+function toggle(type){
+    active[type]=!active[type];
+    if(active[type]) loop(type);
+}
+
+function loop(type){
+    if(!active[type]) return;
+
+    if(type==="snow"){
+        let s=document.createElement("div");
+        s.className="snow";
+        s.innerHTML="❄️";
+        s.style.left=Math.random()*100+"vw";
+        s.style.fontSize=Math.random()*18+12+"px";
+        s.style.animation=`fall ${Math.random()*3+3}s linear`;
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),7000);
+        setTimeout(()=>loop(type),200);
+    }
+
+    if(type==="spark"){
+        let sp=document.createElement("div");
+        sp.className="spark";
+        sp.innerHTML="✨";
+        sp.style.left=Math.random()*100+"vw";
+        sp.style.animation=`fall ${Math.random()*4+4}s linear`;
+        document.body.appendChild(sp);
+        setTimeout(()=>sp.remove(),8000);
+        setTimeout(()=>loop(type),300);
+    }
+
+    if(type==="star"){
+        let st=document.createElement("div");
+        st.className="star";
+        st.style.top=Math.random()*200+"px";
+        st.style.left=Math.random()*200+"px";
+        document.body.appendChild(st);
+        setTimeout(()=>st.remove(),1000);
+        setTimeout(()=>loop(type),500);
+    }
+
+    if(type==="firework"){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*60+"vh";
+        f.style.background=`hsl(${Math.random()*360},100%,65%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1200);
+        setTimeout(()=>loop(type),800);
+    }
+
+    if(type==="animal"){
+        let a=document.createElement("div");
+        a.className="animal";
+        a.innerHTML=Math.random()>0.5?"🐱":"🐑";
+        document.body.appendChild(a);
+        setTimeout(()=>a.remove(),6000);
+        setTimeout(()=>loop(type),2500);
+    }
+}
+
+function playMusic(){
+    const iframe=document.getElementById("music");
+    iframe.src += "&autoplay=1&loop=1&playlist=aAkMkVFwAoo";
+}
+</script>
+
+</body>
+</html>
